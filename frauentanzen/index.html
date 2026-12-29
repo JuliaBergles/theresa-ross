@@ -747,6 +747,7 @@
           <span class="kb-title">Kursblock 2</span>
           <span class="kb-tag">90 Min · jede 2. Woche</span>
         </div>
+        <p style="font-size:.78rem;color:rgba(245,237,228,.5);margin-bottom:14px;">Tanzschule Witassek · Großer Platz 23 · 27432 Bremervörde</p>
         <div class="kb-price-row">
           <div class="kb-price-col">
             <span class="kb-price-badge">Early Bird</span>
@@ -778,8 +779,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
           </svg>
-          <strong>Oldendorf</strong>
-          <span>Sunder Straße 14<br><a href="https://www.rebeccagossmann.de/" target="_blank" rel="noopener" style="color:var(--copper-lt);">bei Rebecca Goßmann</a></span>
+          <strong>Zwei Orte</strong>
+          <span>KB 1: Sunder Str. 14, Oldendorf<br>KB 2: Großer Platz 23, Bremervörde</span>
         </div>
       </div>
     </div>
@@ -840,12 +841,12 @@
 
 <script>
   const TERMINE = [
-    { date:'2027-01-24', year:2027, month:0, day:24, display:'24. Januar 2027',  dayNum:'24', mon:'Jan', time:'10:30 – 11:30 Uhr', block:1 },
-    { date:'2027-02-21', year:2027, month:1, day:21, display:'21. Februar 2027', dayNum:'21', mon:'Feb', time:'10:30 – 11:30 Uhr', block:1 },
-    { date:'2027-03-07', year:2027, month:2, day:7,  display:'7. März 2027',     dayNum:'07', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2 },
-    { date:'2027-03-21', year:2027, month:2, day:21, display:'21. März 2027',    dayNum:'21', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2 },
-    { date:'2027-04-04', year:2027, month:3, day:4,  display:'4. April 2027',    dayNum:'04', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2 },
-    { date:'2027-04-18', year:2027, month:3, day:18, display:'18. April 2027',   dayNum:'18', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2 },
+    { date:'2027-01-24', year:2027, month:0, day:24, display:'24. Januar 2027',  dayNum:'24', mon:'Jan', time:'10:30 – 11:30 Uhr', block:1, loc:'Oldendorf' },
+    { date:'2027-02-21', year:2027, month:1, day:21, display:'21. Februar 2027', dayNum:'21', mon:'Feb', time:'10:30 – 11:30 Uhr', block:1, loc:'Oldendorf' },
+    { date:'2027-03-07', year:2027, month:2, day:7,  display:'7. März 2027',     dayNum:'07', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2, loc:'Bremervörde' },
+    { date:'2027-03-21', year:2027, month:2, day:21, display:'21. März 2027',    dayNum:'21', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2, loc:'Bremervörde' },
+    { date:'2027-04-04', year:2027, month:3, day:4,  display:'4. April 2027',    dayNum:'04', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2, loc:'Bremervörde' },
+    { date:'2027-04-18', year:2027, month:3, day:18, display:'18. April 2027',   dayNum:'18', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2, loc:'Bremervörde' },
   ];
 
   const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -893,7 +894,7 @@
         <div class="t-cal"><span class="d">${t.dayNum}</span><span class="m">${t.mon}</span></div>
         <div class="t-info">
           <strong>${t.display}</strong>
-          <span>${t.time} · Oldendorf</span>
+          <span>${t.time} · ${t.loc}</span>
         </div>
         ${withButton ? `<a href="https://wa.me/4917634613361?text=Hallo%20Theresa%2C%20ich%20möchte%20mich%20für%20den%20${encodeURIComponent(t.display)}%20anmelden."
            target="_blank" rel="noopener" class="t-btn">Anmelden</a>` : ''}
