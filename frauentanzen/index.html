@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrauenTanzen · Theresa Ross</title>
+  <meta name="description" content="FrauenTanzen mit Theresa Ross – Tanzstunden für Frauen in Oldendorf. Termine 2027: Januar, Februar, März und April.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --dark:      #130F08;
+      --dark-card: #1E1810;
+      --dark-line: rgba(255,255,255,.08);
+      --berry:     #4D0A1C;
+      --copper:    #C49438;
+      --copper-lt: #E0B85A;
+      --rosegold:  #C4847A;
+      --gold-shine: linear-gradient(105deg, #7A5C18 0%, #C49438 30%, #F0D070 50%, #C49438 70%, #7A5C18 100%);
+      --cream:     #F5EDE4;
+      --muted:     rgba(245,237,228,.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 80vh;
+      min-height: 440px;
+      max-height: 740px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('images/header.jpg') center 25% / cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(35,24,18,.40) 0%,
+        rgba(35,24,18,.62) 55%,
+        rgba(35,24,18,.92) 100%
+      );
+    }
+
+    /* warme Licht-Schimmer im Hintergrund wie auf dem Flyer */
+    .hero-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 75% 30%, rgba(240,200,180,.13) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(220,180,140,.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-body {
+      position: relative; z-index: 2;
+      padding: 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 14px;
+      opacity: .85;
+    }
+
+    .hero-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-title-top {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(3.2rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #F5EDE4;
+      line-height: 1;
+      text-shadow:
+        0 0 18px rgba(255,220,160,.85),
+        0 0 48px rgba(255,180,80,.5),
+        0 0 90px rgba(220,140,40,.3),
+        0 2px 24px rgba(0,0,0,.5);
+    }
+
+    .hero-title-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: clamp(180px, 42%, 340px);
+      margin: 10px 0 8px;
+    }
+    .hero-title-sep::before,
+    .hero-title-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C49438, transparent);
+    }
+    .hero-title-ornament {
+      font-size: .9rem;
+      color: #C49438;
+      flex-shrink: 0;
+    }
+
+    .hero-title-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 700;
+      color: #E0C898;
+      line-height: 1;
+      text-shadow: 0 2px 24px rgba(0,0,0,.35);
+    }
+
+    .hero-sub {
+      font-size: clamp(.92rem, 1.8vw, 1.1rem);
+      color: rgba(245,237,228,.75);
+      margin-bottom: 8px;
+    }
+
+    .hero-tags {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: .85;
+      margin-bottom: 32px;
+    }
+
+    .btn-rosegold {
+      display: inline-block;
+      padding: 14px 38px;
+      background: linear-gradient(105deg, #8B5A56 0%, #C4847A 35%, #F0C8C4 52%, #C4847A 68%, #8B5A56 100%);
+      background-size: 200% 100%;
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      border-radius: 4px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: background-position .6s ease, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(196,132,122,.4);
+    }
+    .btn-rosegold:hover {
+      background-position: right center;
+      box-shadow: 0 6px 28px rgba(196,132,122,.55);
+    }
+
+    /* ══════════════════════════════
+       HAUPTBEREICH
+    ══════════════════════════════ */
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 40% at 80% 20%, rgba(196,132,122,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 30% at 10% 80%, rgba(220,180,160,.04) 0%, transparent 55%);
+    }
+
+    .main {
+      padding: 72px 40px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ══════════════════════════════
+       KALENDER
+    ══════════════════════════════ */
+    .cal-box {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--dark-line);
+      background: rgba(255,255,255,.03);
+    }
+
+    .cal-month {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .cal-nav {
+      display: flex; gap: 6px;
+    }
+
+    .cal-btn {
+      width: 30px; height: 30px;
+      border: 1px solid var(--dark-line);
+      border-radius: 6px;
+      background: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .18s;
+    }
+    .cal-btn:hover { border-color: var(--copper); color: var(--copper); }
+
+    .cal-grid { padding: 16px 14px; }
+
+    .cal-wdays {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      margin-bottom: 8px;
+    }
+    .cal-wd {
+      text-align: center;
+      font-size: .62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: rgba(245,237,228,.3);
+      padding: 4px 0;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      gap: 2px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: rgba(245,237,228,.7);
+      border-radius: 50%;
+      cursor: default;
+      transition: background .15s;
+    }
+    .cal-day.empty { pointer-events: none; }
+    .cal-day.other { color: rgba(245,237,228,.2); }
+    .cal-day:not(.marked):not(.empty):not(.other):hover {
+      background: rgba(255,255,255,.07);
+    }
+    .cal-day.marked {
+      background: var(--berry);
+      color: #fff;
+      font-weight: 700;
+      cursor: default;
+    }
+    .cal-day.today-ring {
+      outline: 1.5px solid var(--copper);
+      outline-offset: -1px;
+    }
+
+    /* ══════════════════════════════
+       TERMINE RECHTS
+    ══════════════════════════════ */
+    .termine-side {}
+
+    .t-label {
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      background: linear-gradient(105deg, #7A5C18, #C49438, #F0D888, #C49438, #7A5C18);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 10px;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .t-pill svg { flex-shrink: 0; }
+    .t-pill svg { stroke: var(--copper); }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* Kalender-Monat shimmer */
+    .cal-month {
+      background: linear-gradient(105deg, #7A5C18, #C49438, #F0D888, #C49438, #7A5C18);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    /* Termin-Badge Shimmer */
+    .t-cal {
+      background: linear-gradient(135deg, #7A5C18 0%, #C49438 50%, #7A5C18 100%);
+      background-size: 200% 100%;
+      animation: shimmer 4s linear infinite;
+    }
+
+    .t-heading {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: -.02em;
+      margin-bottom: 28px;
+      line-height: 1.15;
+    }
+
+    .t-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .t-card {
+      background: rgba(196,132,122,.12);
+      border: 1px solid rgba(196,132,122,.25);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      transition: all .2s;
+    }
+    .t-card:hover { background: rgba(196,132,122,.2); border-color: rgba(196,132,122,.45); }
+
+    .t-cal {
+      width: 52px; height: 52px;
+      background: var(--rosegold);
+      border-radius: 6px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff; flex-shrink: 0;
+    }
+    .t-cal .d { font-size: 1.3rem; font-weight: 700; line-height: 1; }
+    .t-cal .m { font-size: .56rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin-top: 2px; }
+
+    .t-info strong { display: block; font-size: .97rem; font-weight: 600; color: #fff; margin-bottom: 3px; }
+    .t-info span   { font-size: .82rem; color: rgba(255,255,255,.6); }
+
+    .t-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+    .t-btn:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
+
+    .t-info-row {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--dark-line);
+      text-align: center;
+    }
+
+    .t-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 16px;
+    }
+    .t-pill svg { stroke: var(--copper-lt); flex-shrink: 0; }
+    .t-pill strong { color: #fff; font-weight: 600; font-size: .9rem; display: block; }
+    .t-pill span   { color: rgba(255,255,255,.65); font-size: .78rem; line-height: 1.4; }
+    .t-pill-sep    { background: var(--dark-line); width: 1px; }
+
+    /* ══════════════════════════════
+       KURSBLOCK SEKTIONEN
+    ══════════════════════════════ */
+    .kb-section {
+      margin-bottom: 36px;
+    }
+
+    .kb-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kb-title {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--copper-lt);
+    }
+
+    .kb-tag {
+      font-size: .72rem;
+      color: rgba(245,237,228,.5);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    .kb-price-row {
+      display: flex;
+      align-items: center;
+      background: rgba(196,148,56,.1);
+      border: 1px solid rgba(196,148,56,.25);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+    }
+
+    .kb-price-col {
+      flex: 1;
+      text-align: center;
+    }
+
+    .kb-price-sep-v {
+      width: 1px;
+      height: 44px;
+      background: rgba(196,148,56,.3);
+      flex-shrink: 0;
+      margin: 0 20px;
+    }
+
+    .kb-price-badge {
+      display: block;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--copper-lt);
+      margin-bottom: 4px;
+    }
+
+    .kb-price-amount {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .kb-price-until {
+      display: inline-block;
+      font-size: .68rem;
+      color: rgba(245,237,228,.5);
+      background: rgba(255,255,255,.07);
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+
+    .kb-price-col--dim .kb-price-amount {
+      color: rgba(245,237,228,.5);
+      font-size: 1.3rem;
+    }
+
+    .kb-price-note {
+      display: block;
+      font-size: .65rem;
+      color: rgba(245,237,228,.35);
+    }
+
+    .t-card--compact {
+      grid-template-columns: 52px 1fr;
+    }
+
+    .t-btn--block {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      padding: 12px 20px;
+      background: rgba(196,148,56,.15);
+      border-color: rgba(196,148,56,.35);
+    }
+    .t-btn--block:hover {
+      background: var(--copper);
+      border-color: var(--copper);
+    }
+
+    /* ══ WIESEN-BILD ══ */
+    .photo-strip {
+      width: 100%;
+      height: clamp(220px, 30vw, 360px);
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-strip img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 55%;
+    }
+    .photo-strip-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(35,24,18,.5) 0%, rgba(35,24,18,.1) 40%,
+        rgba(35,24,18,.1) 60%, rgba(35,24,18,.6) 100%);
+    }
+    .photo-strip-quote {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+      gap: 10px;
+    }
+    .photo-strip-quote p {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4.5vw, 3rem);
+      color: #fff;
+      text-shadow: 0 2px 24px rgba(0,0,0,.7), 0 0 60px rgba(0,0,0,.4);
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    /* ══════════════════════════════
+       TRENNLINIE
+    ══════════════════════════════ */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--dark-line);
+      margin: 0 40px;
+    }
+
+    /* ══════════════════════════════
+       KONTAKT
+    ══════════════════════════════ */
+    .contact {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 40px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .contact-text h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .contact-text p {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 24px;
+      background: var(--rosegold); color: #fff;
+      font-size: .88rem; font-weight: 600;
+      border-radius: 4px;
+      transition: background .2s;
+    }
+    .btn-wa:hover { background: #b06e64; }
+
+    .btn-tel {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 24px;
+      background: transparent; color: var(--cream);
+      font-size: .88rem; font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--dark-line);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-tel:hover { border-color: var(--copper); color: var(--copper); }
+
+    .btn-ic { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--dark-line);
+      padding: 22px 40px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    footer span, footer a {
+      font-size: .75rem;
+      color: rgba(245,237,228,.35);
+    }
+    footer a:hover { color: var(--copper); }
+    .footer-links { display: flex; gap: 20px; }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 860px) {
+      .content-grid { grid-template-columns: 1fr; gap: 44px; }
+      .cal-box { max-width: 340px; }
+    }
+    @media (max-width: 540px) {
+      .main { padding: 48px 20px 60px; }
+      .divider { margin: 0 20px; }
+      .contact { padding: 44px 20px 60px; flex-direction: column; align-items: flex-start; }
+      footer { padding: 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .t-card { grid-template-columns: 48px 1fr; }
+      .t-card--compact { grid-template-columns: 48px 1fr; }
+      .t-btn  { grid-column: 1 / -1; text-align: center; }
+      .kb-price-row { flex-wrap: wrap; gap: 12px; }
+      .kb-price-sep-v { display: none; }
+
+      /* Hero Mobile */
+      .hero-body { padding: 0 20px; }
+      .hero-tags {
+        letter-spacing: .1em;
+        font-size: .68rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.8;
+        margin-bottom: 24px;
+      }
+
+      /* Info-Zeile unter Terminen */
+      .t-info-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        text-align: center;
+      }
+      .t-pill { flex-direction: column; align-items: center; padding: 0; }
+      .t-pill-sep { display: none; }
+
+      /* Foto-Streifen */
+      .photo-strip-quote p { white-space: normal; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-body">
+    <span class="hero-eyebrow">Mit Theresa Ross</span>
+    <div class="hero-title-wrap">
+      <span class="hero-title-top">FRAUEN</span>
+      <span class="hero-title-script">Tanzen</span>
+    </div>
+    <p class="hero-sub">Zurück zu dir. Zurück in den Körper.</p>
+    <p class="hero-tags">Freude an Bewegung &nbsp;·&nbsp; Selbstbewusstsein &nbsp;·&nbsp; Weiblicher Ausdruck</p>
+    <a href="#anmeldung" class="btn-rosegold">Jetzt anmelden</a>
+  </div>
+</header>
+
+<!-- ══ KALENDER + TERMINE ══ -->
+<div class="main">
+  <div class="content-grid">
+
+    <!-- KALENDER -->
+    <div class="cal-box">
+      <div class="cal-head">
+        <span class="cal-month" id="cal-month">Januar 2027</span>
+        <div class="cal-nav">
+          <button class="cal-btn" id="prev">&#8592;</button>
+          <button class="cal-btn" id="next">&#8594;</button>
+        </div>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-wdays">
+          <div class="cal-wd">Mo</div><div class="cal-wd">Di</div><div class="cal-wd">Mi</div>
+          <div class="cal-wd">Do</div><div class="cal-wd">Fr</div><div class="cal-wd">Sa</div><div class="cal-wd">So</div>
+        </div>
+        <div class="cal-days" id="cal-days"></div>
+      </div>
+    </div>
+
+    <!-- TERMINE -->
+    <div class="termine-side">
+      <span class="t-label">Nächste Termine</span>
+      <h2 class="t-heading">Aktuelle Termine</h2>
+
+      <!-- Kursblock 1 -->
+      <div class="kb-section">
+        <div class="kb-header-row">
+          <span class="kb-title">Kursblock 1</span>
+          <span class="kb-tag">60 Min · monatlich · 12 €/Std.</span>
+        </div>
+        <div class="t-list" id="t-list-1"></div>
+      </div>
+
+      <!-- Kursblock 2 -->
+      <div class="kb-section">
+        <div class="kb-header-row">
+          <span class="kb-title">Kursblock 2</span>
+          <span class="kb-tag">90 Min · jede 2. Woche</span>
+        </div>
+        <div class="kb-price-row">
+          <div class="kb-price-col">
+            <span class="kb-price-badge">Early Bird</span>
+            <span class="kb-price-amount">89 €</span>
+            <span class="kb-price-until">bis 31. Januar</span>
+          </div>
+          <div class="kb-price-sep-v"></div>
+          <div class="kb-price-col kb-price-col--dim">
+            <span class="kb-price-badge">Regulär</span>
+            <span class="kb-price-amount">99 €</span>
+            <span class="kb-price-note">für den Kursblock</span>
+          </div>
+        </div>
+        <div class="t-list" id="t-list-2"></div>
+        <a href="https://wa.me/4917634613361?text=Hallo%20Theresa%2C%20ich%20möchte%20mich%20für%20Kursblock%202%20(März%20%26%20April%202027)%20anmelden."
+           target="_blank" rel="noopener" class="t-btn t-btn--block">Für Kursblock 2 anmelden</a>
+      </div>
+
+      <div class="t-info-row">
+        <div class="t-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <strong>Für jede Frau</strong>
+          <span>Keine Vorkenntnisse nötig</span>
+        </div>
+        <div class="t-pill-sep"></div>
+        <div class="t-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <strong>Oldendorf</strong>
+          <span>Sunder Straße 14<br><a href="https://www.rebeccagossmann.de/" target="_blank" rel="noopener" style="color:var(--copper-lt);">bei Rebecca Goßmann</a></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ WIESENBILD ══ -->
+<div class="photo-strip">
+  <img src="images/5.png" alt="FrauenTanzen – Wärme und Leichtigkeit">
+  <div class="photo-strip-overlay"></div>
+  <div class="photo-strip-quote">
+    <p>Raus aus dem Alltag. Rein in die Bewegung.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ KONTAKT ══ -->
+<div class="contact" id="anmeldung">
+  <div class="contact-text">
+    <h3>Anmelden oder Fragen?</h3>
+    <p>Schreib mir einfach per WhatsApp.</p>
+  </div>
+  <div class="contact-btns">
+    <a href="https://wa.me/4917634613361?text=Hallo%20Theresa%2C%20ich%20möchte%20mich%20für%20FrauenTanzen%20anmelden."
+       target="_blank" rel="noopener" class="btn-wa">
+      <svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Per WhatsApp anmelden
+    </a>
+    <a href="tel:+4917634613361" class="btn-tel">
+      <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 010 1.17 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      +49 176 34613361
+    </a>
+    <a href="mailto:theresaross-coach@outlook.de" class="btn-tel">
+      <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+      </svg>
+      E-Mail schreiben
+    </a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <span>© 2027 FrauenTanzen · Theresa Ross</span>
+    <div class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const TERMINE = [
+    { date:'2027-01-24', year:2027, month:0, day:24, display:'24. Januar 2027',  dayNum:'24', mon:'Jan', time:'10:30 – 11:30 Uhr', block:1 },
+    { date:'2027-02-21', year:2027, month:1, day:21, display:'21. Februar 2027', dayNum:'21', mon:'Feb', time:'10:30 – 11:30 Uhr', block:1 },
+    { date:'2027-03-07', year:2027, month:2, day:7,  display:'7. März 2027',     dayNum:'07', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2 },
+    { date:'2027-03-21', year:2027, month:2, day:21, display:'21. März 2027',    dayNum:'21', mon:'Mär', time:'10:30 – 12:00 Uhr', block:2 },
+    { date:'2027-04-04', year:2027, month:3, day:4,  display:'4. April 2027',    dayNum:'04', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2 },
+    { date:'2027-04-18', year:2027, month:3, day:18, display:'18. April 2027',   dayNum:'18', mon:'Apr', time:'10:30 – 12:00 Uhr', block:2 },
+  ];
+
+  const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+  let curYear = 2027, curMonth = 0;
+
+  function isMarked(y,m,d) { return TERMINE.some(t => t.year===y && t.month===m && t.day===d); }
+
+  function renderCal() {
+    document.getElementById('cal-month').textContent = MONATE[curMonth] + ' ' + curYear;
+    const first  = new Date(curYear, curMonth, 1).getDay();
+    const days   = new Date(curYear, curMonth+1, 0).getDate();
+    const offset = first===0 ? 6 : first-1;
+    const today  = new Date();
+    const wrap   = document.getElementById('cal-days');
+    wrap.innerHTML = '';
+
+    for (let i=0;i<offset;i++) {
+      const el = document.createElement('div');
+      el.className='cal-day empty';
+      wrap.appendChild(el);
+    }
+    for (let d=1; d<=days; d++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day';
+      el.textContent = d;
+      if (isMarked(curYear,curMonth,d)) el.classList.add('marked');
+      if (d===today.getDate() && curMonth===today.getMonth() && curYear===today.getFullYear() && !isMarked(curYear,curMonth,d))
+        el.classList.add('today-ring');
+      wrap.appendChild(el);
+    }
+  }
+
+  document.getElementById('prev').onclick = () => { curMonth--; if(curMonth<0){curMonth=11;curYear--;} renderCal(); };
+  document.getElementById('next').onclick = () => { curMonth++; if(curMonth>11){curMonth=0;curYear++;} renderCal(); };
+
+  function renderList(id, termine, withButton) {
+    const list = document.getElementById(id);
+    if (!termine.length) {
+      list.innerHTML = '<p style="color:var(--muted);font-style:italic;">Neue Termine folgen bald.</p>';
+      return;
+    }
+    list.innerHTML = termine.map(t => `
+      <div class="t-card${withButton ? '' : ' t-card--compact'}">
+        <div class="t-cal"><span class="d">${t.dayNum}</span><span class="m">${t.mon}</span></div>
+        <div class="t-info">
+          <strong>${t.display}</strong>
+          <span>${t.time} · Oldendorf</span>
+        </div>
+        ${withButton ? `<a href="https://wa.me/4917634613361?text=Hallo%20Theresa%2C%20ich%20möchte%20mich%20für%20den%20${encodeURIComponent(t.display)}%20anmelden."
+           target="_blank" rel="noopener" class="t-btn">Anmelden</a>` : ''}
+      </div>`).join('');
+  }
+
+  function renderTermine() {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const future = TERMINE.filter(t => new Date(t.date) >= today);
+    renderList('t-list-1', future.filter(t => t.block === 1), true);
+    renderList('t-list-2', future.filter(t => t.block === 2), false);
+  }
+
+  renderCal();
+  renderTermine();
+</script>
+</body>
+</html>

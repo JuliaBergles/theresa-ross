@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "date": "2027-01-24",
+    "displayDate": "24. Januar 2027",
+    "dayNum": "24",
+    "month": "Jan",
+    "time": "10:30 – 11:30 Uhr",
+    "price": "12,00 €"
+  },
+  {
+    "id": 2,
+    "date": "2027-02-21",
+    "displayDate": "21. Februar 2027",
+    "dayNum": "21",
+    "month": "Feb",
+    "time": "10:30 – 11:30 Uhr",
+    "price": "12,00 €"
+  }
+]

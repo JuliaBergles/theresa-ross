@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – FrauenTanzen Termine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDFAF6; --bg-alt: #F5EDE0;
+      --primary: #8B6336; --gold: #C4954A; --gold-lt: #DDB870;
+      --dark: #2D1B0E; --text: #4A3728; --text-lt: #7A6558;
+      --border: #E8D5BC; --white: #FFFFFF;
+      --ff-head: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Lato', Arial, sans-serif;
+      --radius: 12px; --shadow: 0 4px 20px rgba(45,27,14,0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--ff-body); color: var(--text); background: var(--bg); line-height: 1.6; }
+    h1,h2,h3 { font-family: var(--ff-head); color: var(--dark); }
+
+    /* ── LOGIN SCREEN ── */
+    #login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(140deg, #1E0F06 0%, #4A2A18 50%, #8B6336 100%);
+    }
+    .login-box {
+      background: var(--white); border-radius: 20px; padding: 48px 40px;
+      width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      text-align: center;
+    }
+    .login-box h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .login-box p  { color: var(--text-lt); font-size: .9rem; margin-bottom: 32px; }
+    .login-box input {
+      width: 100%; padding: 14px 18px; border: 1px solid var(--border);
+      border-radius: 8px; font-family: var(--ff-body); font-size: 1rem;
+      margin-bottom: 16px; transition: all .3s;
+    }
+    .login-box input:focus { outline: none; border-color: var(--gold); }
+    .login-box button {
+      width: 100%; padding: 14px; background: var(--primary); color: var(--white);
+      border: none; border-radius: 50px; font-family: var(--ff-body);
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .3s;
+    }
+    .login-box button:hover { background: var(--dark); }
+    .login-error { color: #c0392b; font-size: .88rem; margin-top: 12px; display: none; }
+
+    /* ── ADMIN APP ── */
+    #admin-app { display: none; }
+    header {
+      background: var(--dark); color: var(--white); padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1000px; margin: 0 auto; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-inner h2 { font-family: var(--ff-head); font-size: 1.2rem; color: var(--white); }
+    .header-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-sm {
+      padding: 8px 18px; border-radius: 50px; font-size: .85rem; font-weight: 700;
+      cursor: pointer; border: none; transition: all .3s; font-family: var(--ff-body);
+    }
+    .btn-sm.outline { background: transparent; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.3); }
+    .btn-sm.outline:hover { color: var(--white); border-color: var(--white); }
+    .btn-sm.gold { background: var(--gold); color: var(--white); }
+    .btn-sm.gold:hover { background: #A87A3A; }
+    .btn-sm.red { background: #c0392b; color: var(--white); }
+    .btn-sm.red:hover { background: #96281b; }
+
+    main { max-width: 1000px; margin: 40px auto; padding: 0 24px 60px; }
+
+    .notice {
+      background: #FFF8E7; border: 1px solid #F0D080; border-radius: 10px;
+      padding: 16px 20px; font-size: .9rem; color: #7A5500; margin-bottom: 32px;
+      display: flex; gap: 10px; align-items: flex-start; line-height: 1.6;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+
+    /* Cards */
+    .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; margin-bottom: 32px; border: 1px solid var(--border); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+    /* Date list */
+    .date-list { display: flex; flex-direction: column; gap: 12px; }
+    .date-row {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 20px; background: var(--bg-alt);
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    .date-row .date-info { flex: 1; }
+    .date-row .date-info strong { display: block; font-family: var(--ff-head); font-size: 1rem; color: var(--dark); }
+    .date-row .date-info span  { font-size: .88rem; color: var(--text-lt); }
+    .date-row button { flex-shrink: 0; padding: 7px 16px; border-radius: 50px; font-size: .82rem; font-weight: 700; cursor: pointer; font-family: var(--ff-body); border: none; }
+    .btn-del { background: #FDE8E8; color: #c0392b; }
+    .btn-del:hover { background: #c0392b; color: var(--white); }
+    .empty-list { text-align: center; padding: 32px; color: var(--text-lt); font-style: italic; font-family: var(--ff-head); }
+
+    /* Add form */
+    .add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fgrp { display: flex; flex-direction: column; gap: 6px; }
+    .fgrp label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-lt); }
+    .fgrp input, .fgrp select {
+      padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: var(--ff-body); font-size: .95rem; color: var(--dark); transition: all .3s;
+    }
+    .fgrp input:focus, .fgrp select:focus { outline: none; border-color: var(--gold); }
+    .add-actions { margin-top: 20px; display: flex; gap: 12px; }
+    .btn-add {
+      padding: 12px 28px; background: var(--primary); color: var(--white);
+      border: none; border-radius: 50px; font-family: var(--ff-body);
+      font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .3s;
+    }
+    .btn-add:hover { background: var(--dark); }
+
+    /* Status bar */
+    #status-bar {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--dark); color: var(--white);
+      padding: 14px 24px; border-radius: 50px; font-size: .9rem; font-weight: 700;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25); transform: translateY(80px); opacity: 0;
+      transition: all .4s; z-index: 999;
+    }
+    #status-bar.show { transform: translateY(0); opacity: 1; }
+    #status-bar.ok   { background: #219150; }
+    #status-bar.err  { background: #c0392b; }
+
+    .sync-info { margin-top: 12px; font-size: .82rem; color: var(--text-lt); line-height: 1.6; }
+    .sync-info a { color: var(--primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>FrauenTanzen</h1>
+    <p>Admin-Bereich · Terminverwaltung</p>
+    <input type="password" id="pw" placeholder="Passwort eingeben" autocomplete="current-password">
+    <button onclick="doLogin()">Anmelden</button>
+    <p class="login-error" id="login-err">Falsches Passwort. Bitte versuche es erneut.</p>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="admin-app">
+  <header>
+    <div class="header-inner">
+      <h2>FrauenTanzen · Termine</h2>
+      <div class="header-actions">
+        <a href="index.html" class="btn-sm outline" target="_blank">Website ansehen →</a>
+        <button class="btn-sm gold" onclick="saveAll()">Speichern</button>
+        <button class="btn-sm outline" onclick="logout()">Abmelden</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <span>⚠️</span>
+      <div>
+        <strong>Wichtig: So funktioniert der Admin-Bereich</strong>
+        Änderungen werden in diesem Browser gespeichert. Wenn du auf der gleichen Domain (z. B.
+        <code>frauentanzen.de</code>) eingeloggt bist, sehen auch Besucher die Änderungen –
+        solange Julia die aktuellen Termine in der <code>dates.json</code> Datei hinterlegt hat.
+        Klicke auf <strong>„JSON exportieren"</strong>, um die Datei zu erhalten und an Julia zu schicken.
+      </div>
+    </div>
+
+    <!-- Current dates -->
+    <div class="card">
+      <h3>Aktuelle Termine</h3>
+      <div class="date-list" id="date-list">
+        <div class="empty-list">Lädt …</div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-sm gold" onclick="exportJSON()">JSON exportieren (für Julia)</button>
+      </div>
+      <p class="sync-info">
+        Mit dem <strong>JSON exportieren</strong>-Button erhältst du die Datei <code>dates.json</code>.
+        Schick sie an Julia – sie aktualisiert damit die Live-Website.
+      </p>
+    </div>
+
+    <!-- Add new date -->
+    <div class="card">
+      <h3>Neuen Termin hinzufügen</h3>
+      <div class="add-grid">
+        <div class="fgrp">
+          <label for="new-date">Datum</label>
+          <input type="date" id="new-date" min="2025-01-01">
+        </div>
+        <div class="fgrp">
+          <label for="new-time">Uhrzeit</label>
+          <input type="text" id="new-time" placeholder="10:30 – 11:30 Uhr" value="10:30 – 11:30 Uhr">
+        </div>
+        <div class="fgrp">
+          <label for="new-price">Preis</label>
+          <input type="text" id="new-price" placeholder="12,00 €" value="12,00 €">
+        </div>
+      </div>
+      <div class="add-actions">
+        <button class="btn-add" onclick="addDate()">+ Termin hinzufügen</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="status-bar"></div>
+
+<script>
+// ═══════════════════════════════════════
+//  CONFIG – Passwort hier ändern
+// ═══════════════════════════════════════
+const PASSWORD = 'FrauenTanzen2027';
+const STORAGE_KEY = 'ft_dates';
+
+const DEFAULT_DATES = [
+  { id:1, date:"2027-01-24", displayDate:"24. Januar 2027",  dayNum:"24", month:"Jan", time:"10:30 – 11:30 Uhr", price:"12,00 €" },
+  { id:2, date:"2027-02-21", displayDate:"21. Februar 2027", dayNum:"21", month:"Feb", time:"10:30 – 11:30 Uhr", price:"12,00 €" }
+];
+
+let DATES = [];
+
+// ═══════════════════════════════════════
+//  LOGIN
+// ═══════════════════════════════════════
+function doLogin() {
+  const pw = document.getElementById('pw').value;
+  if (pw === PASSWORD) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-app').style.display = 'block';
+    loadDates();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+document.getElementById('pw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function logout() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('admin-app').style.display = 'none';
+  document.getElementById('pw').value = '';
+}
+
+// ═══════════════════════════════════════
+//  DATES
+// ═══════════════════════════════════════
+function loadDates() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  DATES = stored ? JSON.parse(stored) : [...DEFAULT_DATES];
+  renderList();
+}
+
+function saveDates() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DATES));
+}
+
+function renderList() {
+  const list = document.getElementById('date-list');
+  if (!DATES.length) {
+    list.innerHTML = '<div class="empty-list">Noch keine Termine vorhanden.</div>';
+    return;
+  }
+
+  const sorted = [...DATES].sort((a,b) => new Date(a.date) - new Date(b.date));
+
+  list.innerHTML = sorted.map(d => {
+    const past = new Date(d.date) < new Date();
+    return `
+      <div class="date-row" style="${past ? 'opacity:.5;' : ''}">
+        <div class="date-info">
+          <strong>${d.displayDate} ${past ? '(vergangen)' : ''}</strong>
+          <span>${d.time} · ${d.price}</span>
+        </div>
+        <button class="btn-del" onclick="deleteDate(${d.id})">Löschen</button>
+      </div>`;
+  }).join('');
+}
+
+function addDate() {
+  const dateVal  = document.getElementById('new-date').value;
+  const timeVal  = document.getElementById('new-time').value.trim();
+  const priceVal = document.getElementById('new-price').value.trim();
+
+  if (!dateVal) { showStatus('Bitte ein Datum auswählen.', 'err'); return; }
+  if (!timeVal) { showStatus('Bitte eine Uhrzeit eingeben.', 'err'); return; }
+
+  const d = new Date(dateVal);
+  const months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const monthShort = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+  const newEntry = {
+    id: Date.now(),
+    date: dateVal,
+    displayDate: `${d.getDate()}. ${months[d.getMonth()]} ${d.getFullYear()}`,
+    dayNum: String(d.getDate()),
+    month: monthShort[d.getMonth()],
+    time: timeVal,
+    price: priceVal || '12,00 €'
+  };
+
+  DATES.push(newEntry);
+  renderList();
+  document.getElementById('new-date').value = '';
+  showStatus('Termin hinzugefügt. Jetzt "Speichern" klicken!', 'ok');
+}
+
+function deleteDate(id) {
+  if (!confirm('Termin wirklich löschen?')) return;
+  DATES = DATES.filter(d => d.id !== id);
+  renderList();
+  showStatus('Termin gelöscht. Jetzt "Speichern" klicken!', 'ok');
+}
+
+function saveAll() {
+  saveDates();
+  showStatus('Gespeichert! Änderungen sind in diesem Browser aktiv.', 'ok');
+}
+
+function exportJSON() {
+  const json = JSON.stringify(DATES, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = 'dates.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showStatus('dates.json wurde heruntergeladen!', 'ok');
+}
+
+// ═══════════════════════════════════════
+//  STATUS
+// ═══════════════════════════════════════
+let statusTimer;
+function showStatus(msg, type) {
+  const bar = document.getElementById('status-bar');
+  bar.textContent = msg;
+  bar.className = `show ${type}`;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { bar.className = ''; }, 3500);
+}
+</script>
+</body>
+</html>
